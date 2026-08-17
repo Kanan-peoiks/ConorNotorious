@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A3038" />
+    <meta name="description" content="THE NOTORIOUS — an interactive Conor McGregor fighter poster." />
+    <title>THE NOTORIOUS</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preload" as="image" href="assets/conor-idle.png" />
+    <link rel="preload" as="image" href="assets/conor-kick.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Bebas+Neue&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <main class="experience" id="experience">
+      <div class="stage" id="stage">
+        <div class="atmosphere" aria-hidden="true"></div>
+        <p class="hero-type" aria-hidden="true">THE NOTORIOUS</p>
+        <span class="poster-slash" aria-hidden="true"></span>
+
+        <header class="brand">
+          <img
+            class="brand-emblem"
+            src="assets/emblem.png"
+            alt=""
+            width="64"
+            height="64"
+          />
+          <h1 class="brand-wordmark">THE NOTORIOUS</h1>
+        </header>
+
+        <div class="avatar" id="avatar" role="group" aria-label="The Notorious">
+          <span class="ready-cue" id="readyCue" aria-hidden="true"></span>
+          <span class="avatar-bob">
+            <span class="avatar-motion">
+              <img
+                class="sprite sprite-idle"
+                src="assets/conor-idle.png"
+                alt=""
+                width="768"
+                height="1024"
+                draggable="false"
+              />
+              <img
+                class="sprite sprite-kick"
+                src="assets/conor-kick.png"
+                alt=""
+                width="768"
+                height="1024"
+                draggable="false"
+              />
+            </span>
+            <span class="hit-zones" id="hitZones">
+              <button class="hit-zone hit-zone-legs" type="button" data-action="kick" aria-label="Kick"></button>
+              <button class="hit-zone hit-zone-chest" type="button" data-action="taunt" aria-label="Taunt"></button>
+              <button class="hit-zone hit-zone-head" type="button" data-action="punch" aria-label="Punch"></button>
+            </span>
+          </span>
+        </div>
+
+        <p class="counter" aria-live="polite">
+          <span class="counter-label">KICKS</span>
+          <span class="counter-value" id="kickCount">007</span>
+        </p>
+
+        <div class="impact-layer" aria-hidden="true">
+          <span class="impact-flash"></span>
+          <span class="impact-slash impact-slash-a"></span>
+          <span class="impact-slash impact-slash-b"></span>
+          <span class="punch-burst"></span>
+          <span class="boom">BOOM</span>
+          <span class="pow">POW!</span>
+          <span class="taunt-line">WHO'S NEXT?</span>
+        </div>
+      </div>
+
+      <div class="grain" id="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/counter.js"></script>
+    <script src="js/kick-controller.js"></script>
+    <script src="js/experience.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

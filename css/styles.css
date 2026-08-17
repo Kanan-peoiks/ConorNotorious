@@ -1,0 +1,818 @@
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
+:root {
+  --bg: #0a3038;
+  --ink: #c7c9c0;
+  --impact: #c47b1d;
+  --irish: #6c8575;
+  --irish-deep: #365442;
+
+  --ease-anticipate: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  --ease-strike: cubic-bezier(0.2, 0, 0, 1);
+  --ease-recover: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-intro: cubic-bezier(0.2, 0, 0, 1);
+
+  --font-display: "Bebas Neue", Impact, Haettenschweiler, "Arial Narrow", sans-serif;
+  --font-condensed: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --font-micro: "Barlow Condensed", system-ui, sans-serif;
+
+  --grain-opacity: 0.07;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-condensed);
+  background: var(--bg);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   Experience / stage
+   ========================================================================== */
+
+.experience {
+  position: relative;
+  height: 100dvh;
+  background: var(--bg);
+  isolation: isolate;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 8% 18% 12%;
+  background: radial-gradient(ellipse at 50% 42%, rgb(54 84 66 / 8%) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Poster type
+   ========================================================================== */
+
+.hero-type {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 2;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(72px, 18vw, 240px);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  opacity: 0.12;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.poster-slash {
+  position: absolute;
+  top: 18%;
+  right: 6%;
+  z-index: 3;
+  width: min(28vw, 220px);
+  height: 3px;
+  background: var(--impact);
+  transform: rotate(-18deg);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.poster-slash::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 12%;
+  width: 42%;
+  height: 1px;
+  background: var(--irish);
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Brand
+   ========================================================================== */
+
+.brand {
+  position: absolute;
+  top: max(1.25rem, env(safe-area-inset-top));
+  left: max(1.25rem, env(safe-area-inset-left));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  pointer-events: none;
+}
+
+.experience.is-booted .brand {
+  animation: stamp-in 280ms var(--ease-intro) both;
+}
+
+.brand-emblem {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.brand-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 0.9;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+}
+
+.experience.is-flash .brand-wordmark,
+.experience.is-impact .hero-type {
+  color: var(--impact);
+}
+
+/* ==========================================================================
+   Avatar
+   ========================================================================== */
+
+.avatar {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  z-index: 4;
+  display: block;
+  width: min(78vw, 620px);
+  height: min(86vh, 920px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translateX(-50%);
+  cursor: default;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.avatar:focus {
+  outline: none;
+}
+
+.avatar:has(:focus-visible) {
+  outline: 2px solid var(--impact);
+  outline-offset: 3px;
+}
+
+.avatar-bob,
+.avatar-motion {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 82%;
+}
+
+.avatar-bob {
+  animation: idle-breathe 3.4s ease-in-out infinite;
+}
+
+.avatar.is-busy .avatar-bob,
+.avatar.is-ready .avatar-bob {
+  animation: none;
+}
+
+.avatar-motion {
+  position: relative;
+  transition: transform 180ms var(--ease-anticipate);
+  will-change: transform;
+}
+
+.sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sprite-idle {
+  opacity: 1;
+}
+
+.sprite-kick {
+  opacity: 0;
+}
+
+.avatar.is-ready .avatar-motion {
+  transform: translateX(-10px) rotate(-3deg);
+}
+
+.avatar.is-anticipate .avatar-motion {
+  transform: translateX(-22px) translateY(8px) rotate(-8deg) scale(0.97);
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-anticipate);
+}
+
+.avatar.is-kick .avatar-motion {
+  transform: translateX(30px) translateY(-8px) rotate(5deg) scale(1.06);
+  transition-duration: 110ms;
+  transition-timing-function: var(--ease-strike);
+}
+
+.avatar.is-kick .sprite-idle {
+  opacity: 0;
+}
+
+.avatar.is-kick .sprite-kick {
+  opacity: 1;
+}
+
+.avatar.is-recover .avatar-motion {
+  transform: none;
+  transition-duration: 280ms;
+  transition-timing-function: var(--ease-recover);
+}
+
+.avatar.is-punch-anticipate .avatar-motion {
+  transform: translateX(-16px) rotate(-6deg) scale(0.98);
+  transition-duration: 70ms;
+  transition-timing-function: var(--ease-anticipate);
+}
+
+.avatar.is-punch .avatar-motion {
+  transform: translateX(34px) translateY(-6px) rotate(7deg) scale(1.05);
+  transition-duration: 90ms;
+  transition-timing-function: var(--ease-strike);
+}
+
+.avatar.is-taunt-anticipate .avatar-motion {
+  transform: translateY(5px) scale(0.985);
+  transition-duration: 90ms;
+  transition-timing-function: var(--ease-anticipate);
+}
+
+.avatar.is-taunt .avatar-motion {
+  transform: translateY(-12px) scale(1.045) rotate(-2deg);
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-strike);
+}
+
+/* ==========================================================================
+   Invisible hit zones
+   ========================================================================== */
+
+.hit-zones {
+  position: absolute;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.hit-zone {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+  outline: none;
+  cursor: crosshair;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.hit-zone:focus,
+.hit-zone:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border: 0;
+}
+
+.hit-zone-head {
+  top: 0;
+  left: 29%;
+  width: 44%;
+  height: 24%;
+}
+
+.hit-zone-chest {
+  top: 22%;
+  left: 21%;
+  width: 58%;
+  height: 32%;
+}
+
+.hit-zone-legs {
+  top: 52%;
+  left: 18%;
+  width: 64%;
+  height: 48%;
+}
+
+/* ==========================================================================
+   READY? cue
+   ========================================================================== */
+
+.ready-cue {
+  position: absolute;
+  top: 11%;
+  right: 4%;
+  z-index: 7;
+  font-family: var(--font-micro);
+  font-size: clamp(12px, 1.3vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--impact);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 120ms var(--ease-strike), transform 120ms var(--ease-strike);
+  pointer-events: none;
+}
+
+.ready-cue[data-zone="punch"] {
+  top: 7%;
+}
+
+.ready-cue[data-zone="taunt"] {
+  top: 28%;
+}
+
+.ready-cue[data-zone="kick"] {
+  top: 56%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .avatar.is-ready .ready-cue {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ready-cue {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Kick counter
+   ========================================================================== */
+
+.counter {
+  position: absolute;
+  left: max(1.35rem, env(safe-area-inset-left));
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  z-index: 6;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  pointer-events: none;
+}
+
+.counter-label {
+  font-family: var(--font-micro);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--irish);
+}
+
+.counter-value {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 92px);
+  line-height: 0.84;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.experience.is-impact .counter-value,
+.experience.is-pow .counter-value,
+.experience.is-taunt-line .counter-value {
+  color: var(--impact);
+}
+
+/* ==========================================================================
+   Impact layer
+   ========================================================================== */
+
+.impact-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.impact-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--impact);
+  opacity: 0;
+}
+
+.experience.is-flash .impact-flash {
+  opacity: 0.22;
+}
+
+.impact-slash {
+  position: absolute;
+  height: 4px;
+  background: var(--impact);
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: left center;
+}
+
+.impact-slash-a {
+  top: 38%;
+  left: 42%;
+  width: min(46vw, 420px);
+  rotate: -16deg;
+}
+
+.impact-slash-b {
+  top: 46%;
+  left: 48%;
+  width: min(28vw, 240px);
+  height: 2px;
+  rotate: 12deg;
+  background: var(--ink);
+}
+
+.experience.is-impact .impact-slash {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 90ms var(--ease-strike), opacity 60ms linear;
+}
+
+.boom {
+  position: absolute;
+  left: 54%;
+  top: 28%;
+  font-family: var(--font-display);
+  font-size: clamp(88px, 18vw, 220px);
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  color: var(--impact);
+  text-shadow: 0 0 0 var(--bg), 1px 1px 0 var(--bg), -1px 1px 0 var(--bg);
+  opacity: 0;
+  transform: translate(-20%, -40%) scale(0.72) rotate(-8deg);
+}
+
+.experience.is-impact .boom {
+  opacity: 1;
+  transform: translate(-20%, -40%) scale(1.08) rotate(-3deg);
+  transition: transform 80ms var(--ease-strike), opacity 40ms linear;
+}
+
+.punch-burst {
+  position: absolute;
+  left: 57%;
+  top: 12%;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--impact);
+  opacity: 0;
+  transform: scale(0.35) rotate(12deg);
+}
+
+.experience.is-pow .punch-burst {
+  opacity: 1;
+  transform: scale(1.15) rotate(18deg);
+  transition: transform 80ms var(--ease-strike), opacity 50ms linear;
+}
+
+.pow {
+  position: absolute;
+  left: 58%;
+  top: 10%;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 110px);
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  color: var(--impact);
+  text-shadow: 1px 1px 0 var(--bg), -1px 1px 0 var(--bg);
+  opacity: 0;
+  transform: translate(-10%, -30%) scale(0.7) rotate(-8deg);
+}
+
+.experience.is-pow .pow {
+  opacity: 1;
+  transform: translate(-10%, -30%) scale(1.06) rotate(-4deg);
+  transition: transform 70ms var(--ease-strike), opacity 40ms linear;
+}
+
+.taunt-line {
+  position: absolute;
+  left: 52%;
+  top: 34%;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 72px);
+  line-height: 0.86;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-shadow: 1px 1px 0 var(--bg), -1px 1px 0 var(--bg);
+  opacity: 0;
+  transform: translate(-12%, -40%) scale(0.86);
+}
+
+.experience.is-taunt-line .taunt-line {
+  opacity: 1;
+  color: var(--impact);
+  transform: translate(-12%, -40%) scale(1);
+  transition: transform 140ms var(--ease-strike), opacity 40ms linear;
+}
+
+/* ==========================================================================
+   Grain / vignette
+   ========================================================================== */
+
+.grain,
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grain {
+  z-index: 20;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.experience.is-flash .grain,
+.experience.is-impact .grain {
+  opacity: 0.14;
+}
+
+.vignette {
+  z-index: 21;
+  background: radial-gradient(ellipse at center, transparent 36%, rgb(10 48 56 / 58%) 100%);
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+.stage.is-shake {
+  animation: stage-shake 120ms linear;
+}
+
+.stage.is-shake-soft {
+  animation: stage-shake-soft 90ms linear;
+}
+
+@keyframes idle-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes stage-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-5px, 3px, 0);
+  }
+  40% {
+    transform: translate3d(6px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(-4px, 2px, 0);
+  }
+  80% {
+    transform: translate3d(3px, -3px, 0);
+  }
+}
+
+@keyframes stage-shake-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  35% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  70% {
+    transform: translate3d(2px, -1px, 0);
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-bob,
+  .experience.is-booted .brand,
+  .stage.is-shake,
+  .stage.is-shake-soft {
+    animation: none;
+  }
+
+  .avatar-motion,
+  .ready-cue,
+  .impact-slash,
+  .boom,
+  .pow,
+  .taunt-line,
+  .punch-burst {
+    transition: opacity 120ms linear;
+  }
+
+  .avatar.is-ready .avatar-motion,
+  .avatar.is-anticipate .avatar-motion,
+  .avatar.is-kick .avatar-motion,
+  .avatar.is-recover .avatar-motion,
+  .avatar.is-punch-anticipate .avatar-motion,
+  .avatar.is-punch .avatar-motion,
+  .avatar.is-taunt-anticipate .avatar-motion,
+  .avatar.is-taunt .avatar-motion {
+    transform: none;
+  }
+
+  .avatar.is-kick .sprite-idle {
+    opacity: 1;
+  }
+
+  .avatar.is-kick .sprite-kick {
+    opacity: 0;
+  }
+
+  .experience.is-impact .boom {
+    opacity: 1;
+    transform: translate(-20%, -40%) scale(1);
+  }
+
+  .experience.is-pow .pow {
+    opacity: 1;
+    transform: translate(-10%, -30%) scale(1);
+  }
+
+  .experience.is-taunt-line .taunt-line {
+    opacity: 1;
+    transform: translate(-12%, -40%) scale(1);
+  }
+
+  .punch-burst {
+    display: none;
+  }
+
+  .experience.is-flash .impact-flash {
+    opacity: 0.1;
+  }
+
+  .experience.is-flash .grain,
+  .experience.is-impact .grain {
+    opacity: var(--grain-opacity);
+  }
+
+  .impact-slash {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .brand {
+    gap: 0.6rem;
+  }
+
+  .brand-emblem {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-wordmark {
+    letter-spacing: 0.08em;
+  }
+
+  .hero-type {
+    top: 38%;
+    font-size: clamp(64px, 22vw, 140px);
+    opacity: 0.1;
+  }
+
+  .poster-slash {
+    top: 14%;
+    right: 4%;
+    width: 28vw;
+  }
+
+  .avatar {
+    width: min(96vw, 560px);
+    height: 72vh;
+    bottom: 4%;
+  }
+
+  .ready-cue {
+    top: 6%;
+    right: 8%;
+  }
+
+  .boom {
+    left: 50%;
+    top: 22%;
+    font-size: clamp(72px, 28vw, 140px);
+  }
+
+  .pow {
+    left: 54%;
+    top: 8%;
+    font-size: clamp(40px, 16vw, 72px);
+  }
+
+  .taunt-line {
+    left: 48%;
+    top: 30%;
+    font-size: clamp(28px, 10vw, 52px);
+  }
+
+  .counter-value {
+    font-size: clamp(44px, 16vw, 72px);
+  }
+}
+
+@media (max-height: 700px) and (orientation: landscape) {
+  .avatar {
+    height: 94vh;
+    width: min(48vw, 520px);
+    bottom: -8%;
+  }
+
+  .hero-type {
+    font-size: clamp(64px, 12vw, 160px);
+  }
+
+  .counter {
+    left: auto;
+    right: max(1.25rem, env(safe-area-inset-right));
+  }
+}
