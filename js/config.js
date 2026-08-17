@@ -10,17 +10,18 @@ Notorious.TIMING = {
   shakeMs: 120,
   recoveryMs: 800,
   punch: {
-    anticipationMs: 70,
-    impactMs: 180,
+    anticipationMs: 150,
+    impactMs: 400,
     flashMs: 90,
-    lineMs: 220,
-    recoveryMs: 480,
+    lineMs: 240,
+    recoveryMs: 700,
   },
   taunt: {
-    anticipationMs: 90,
-    peakMs: 200,
-    lineMs: 240,
-    recoveryMs: 640,
+    anticipationMs: 200,
+    poseMs: 600,
+    holdMs: 1000,
+    lineHideMs: 1000,
+    recoveryMs: 1300,
   },
 };
 

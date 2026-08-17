@@ -71,7 +71,7 @@ Notorious.createKickController = function createKickController(options) {
   };
 
   const playReducedKick = () => {
-    avatar.classList.add("is-busy");
+    avatar.classList.add("is-busy", "is-kick");
     experience.classList.add("is-impact");
     counter.increment();
 
@@ -98,6 +98,9 @@ Notorious.createKickController = function createKickController(options) {
 
     schedule(() => {
       stage.classList.remove("is-shake-soft");
+    }, punch.impactMs + punch.flashMs);
+
+    schedule(() => {
       avatar.classList.remove("is-punch");
       avatar.classList.add("is-recover");
     }, punch.impactMs + punch.flashMs);
@@ -110,7 +113,7 @@ Notorious.createKickController = function createKickController(options) {
   };
 
   const playReducedPunch = () => {
-    avatar.classList.add("is-busy");
+    avatar.classList.add("is-busy", "is-punch");
     experience.classList.add("is-pow");
     counter.increment();
 
@@ -123,28 +126,25 @@ Notorious.createKickController = function createKickController(options) {
   const playTaunt = () => {
     const taunt = timing.taunt;
     avatar.classList.add("is-busy", "is-taunt-anticipate");
-    experience.classList.add("is-taunt-line");
 
     schedule(() => {
       avatar.classList.remove("is-taunt-anticipate");
       avatar.classList.add("is-taunt");
+      experience.classList.add("is-taunt-line");
       counter.increment();
     }, taunt.anticipationMs);
 
     schedule(() => {
+      experience.classList.remove("is-taunt-line");
       avatar.classList.remove("is-taunt");
       avatar.classList.add("is-recover");
-    }, taunt.peakMs + 180);
-
-    schedule(() => {
-      experience.classList.remove("is-taunt-line");
-    }, taunt.peakMs + taunt.lineMs);
+    }, taunt.holdMs);
 
     schedule(finish, taunt.recoveryMs);
   };
 
   const playReducedTaunt = () => {
-    avatar.classList.add("is-busy");
+    avatar.classList.add("is-busy", "is-taunt");
     experience.classList.add("is-taunt-line");
     counter.increment();
 

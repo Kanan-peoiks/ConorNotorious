@@ -10,6 +10,8 @@
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="preload" as="image" href="assets/conor-idle.png" />
     <link rel="preload" as="image" href="assets/conor-kick.png" />
+    <link rel="preload" as="image" href="assets/conor-punch.png" />
+    <link rel="preload" as="image" href="assets/conor-celebration.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -56,6 +58,22 @@
                 height="1024"
                 draggable="false"
               />
+              <img
+                class="sprite sprite-punch"
+                src="assets/conor-punch.png"
+                alt=""
+                width="768"
+                height="1024"
+                draggable="false"
+              />
+              <img
+                class="sprite sprite-celebrate"
+                src="assets/conor-celebration.png"
+                alt=""
+                width="768"
+                height="1024"
+                draggable="false"
+              />
             </span>
             <span class="hit-zones" id="hitZones">
               <button class="hit-zone hit-zone-legs" type="button" data-action="kick" aria-label="Kick"></button>
@@ -75,6 +93,17 @@
           <span class="impact-slash impact-slash-a"></span>
           <span class="impact-slash impact-slash-b"></span>
           <span class="punch-burst"></span>
+          <span class="punch-bits" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="punch-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
           <span class="boom">BOOM</span>
           <span class="pow">POW!</span>
           <span class="taunt-line">WHO'S NEXT?</span>

@@ -210,7 +210,6 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  transform-origin: 50% 82%;
 }
 
 .avatar-bob {
@@ -224,8 +223,6 @@ button {
 
 .avatar-motion {
   position: relative;
-  transition: transform 180ms var(--ease-anticipate);
-  will-change: transform;
 }
 
 .sprite {
@@ -237,68 +234,24 @@ button {
   object-position: center bottom;
   pointer-events: none;
   user-select: none;
+  opacity: 0;
+  transition: opacity 80ms linear;
 }
 
 .sprite-idle {
   opacity: 1;
 }
 
-.sprite-kick {
+.avatar.is-kick .sprite-idle,
+.avatar.is-punch .sprite-idle,
+.avatar.is-taunt .sprite-idle {
   opacity: 0;
 }
 
-.avatar.is-ready .avatar-motion {
-  transform: translateX(-10px) rotate(-3deg);
-}
-
-.avatar.is-anticipate .avatar-motion {
-  transform: translateX(-22px) translateY(8px) rotate(-8deg) scale(0.97);
-  transition-duration: 200ms;
-  transition-timing-function: var(--ease-anticipate);
-}
-
-.avatar.is-kick .avatar-motion {
-  transform: translateX(30px) translateY(-8px) rotate(5deg) scale(1.06);
-  transition-duration: 110ms;
-  transition-timing-function: var(--ease-strike);
-}
-
-.avatar.is-kick .sprite-idle {
-  opacity: 0;
-}
-
-.avatar.is-kick .sprite-kick {
+.avatar.is-kick .sprite-kick,
+.avatar.is-punch .sprite-punch,
+.avatar.is-taunt .sprite-celebrate {
   opacity: 1;
-}
-
-.avatar.is-recover .avatar-motion {
-  transform: none;
-  transition-duration: 280ms;
-  transition-timing-function: var(--ease-recover);
-}
-
-.avatar.is-punch-anticipate .avatar-motion {
-  transform: translateX(-16px) rotate(-6deg) scale(0.98);
-  transition-duration: 70ms;
-  transition-timing-function: var(--ease-anticipate);
-}
-
-.avatar.is-punch .avatar-motion {
-  transform: translateX(34px) translateY(-6px) rotate(7deg) scale(1.05);
-  transition-duration: 90ms;
-  transition-timing-function: var(--ease-strike);
-}
-
-.avatar.is-taunt-anticipate .avatar-motion {
-  transform: translateY(5px) scale(0.985);
-  transition-duration: 90ms;
-  transition-timing-function: var(--ease-anticipate);
-}
-
-.avatar.is-taunt .avatar-motion {
-  transform: translateY(-12px) scale(1.045) rotate(-2deg);
-  transition-duration: 160ms;
-  transition-timing-function: var(--ease-strike);
 }
 
 /* ==========================================================================
@@ -545,7 +498,79 @@ button {
 .experience.is-pow .pow {
   opacity: 1;
   transform: translate(-10%, -30%) scale(1.06) rotate(-4deg);
-  transition: transform 70ms var(--ease-strike), opacity 40ms linear;
+  transition: transform 70ms var(--ease-strike), opacity 20ms linear;
+}
+
+.punch-bits {
+  position: absolute;
+  left: 60%;
+  top: 14%;
+  width: 120px;
+  height: 80px;
+  pointer-events: none;
+}
+
+.punch-bits span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--impact);
+  opacity: 0;
+}
+
+.punch-bits span:nth-child(1) { left: 8px; top: 22px; }
+.punch-bits span:nth-child(2) { left: 28px; top: 8px; width: 4px; height: 4px; background: var(--ink); }
+.punch-bits span:nth-child(3) { left: 46px; top: 30px; width: 5px; height: 5px; }
+.punch-bits span:nth-child(4) { left: 18px; top: 44px; width: 3px; height: 3px; background: var(--ink); }
+.punch-bits span:nth-child(5) { left: 58px; top: 16px; }
+
+.experience.is-pow .punch-bits span {
+  opacity: 1;
+  animation: punch-bit 280ms var(--ease-strike) both;
+}
+
+.experience.is-pow .punch-bits span:nth-child(2) { animation-delay: 20ms; }
+.experience.is-pow .punch-bits span:nth-child(3) { animation-delay: 30ms; }
+.experience.is-pow .punch-bits span:nth-child(4) { animation-delay: 10ms; }
+.experience.is-pow .punch-bits span:nth-child(5) { animation-delay: 40ms; }
+
+.punch-lines {
+  position: absolute;
+  left: 48%;
+  top: 16%;
+  width: min(32vw, 280px);
+  height: 70px;
+  pointer-events: none;
+}
+
+.punch-lines span {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  background: var(--impact);
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: left center;
+}
+
+.punch-lines span:nth-child(1) {
+  top: 18px;
+  width: 100%;
+  rotate: -12deg;
+}
+
+.punch-lines span:nth-child(2) {
+  top: 38px;
+  width: 62%;
+  height: 1px;
+  background: var(--ink);
+  rotate: 8deg;
+}
+
+.experience.is-pow .punch-lines span {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 80ms var(--ease-strike), opacity 50ms linear;
 }
 
 .taunt-line {
@@ -588,7 +613,8 @@ button {
 }
 
 .experience.is-flash .grain,
-.experience.is-impact .grain {
+.experience.is-impact .grain,
+.experience.is-pow .grain {
   opacity: 0.14;
 }
 
@@ -662,6 +688,17 @@ button {
   }
 }
 
+@keyframes punch-bit {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(28px, -22px) scale(0.4);
+  }
+}
+
 /* ==========================================================================
    Reduced motion
    ========================================================================== */
@@ -674,51 +711,21 @@ button {
     animation: none;
   }
 
-  .avatar-motion,
+  .sprite,
   .ready-cue,
   .impact-slash,
   .boom,
   .pow,
   .taunt-line,
-  .punch-burst {
-    transition: opacity 120ms linear;
+  .punch-burst,
+  .punch-lines span {
+    transition: opacity 80ms linear;
   }
 
-  .avatar.is-ready .avatar-motion,
-  .avatar.is-anticipate .avatar-motion,
-  .avatar.is-kick .avatar-motion,
-  .avatar.is-recover .avatar-motion,
-  .avatar.is-punch-anticipate .avatar-motion,
-  .avatar.is-punch .avatar-motion,
-  .avatar.is-taunt-anticipate .avatar-motion,
-  .avatar.is-taunt .avatar-motion {
-    transform: none;
-  }
-
-  .avatar.is-kick .sprite-idle {
-    opacity: 1;
-  }
-
-  .avatar.is-kick .sprite-kick {
-    opacity: 0;
-  }
-
-  .experience.is-impact .boom {
-    opacity: 1;
-    transform: translate(-20%, -40%) scale(1);
-  }
-
-  .experience.is-pow .pow {
-    opacity: 1;
-    transform: translate(-10%, -30%) scale(1);
-  }
-
-  .experience.is-taunt-line .taunt-line {
-    opacity: 1;
-    transform: translate(-12%, -40%) scale(1);
-  }
-
-  .punch-burst {
+  .punch-bits,
+  .punch-lines,
+  .punch-burst,
+  .impact-slash {
     display: none;
   }
 
@@ -727,12 +734,9 @@ button {
   }
 
   .experience.is-flash .grain,
-  .experience.is-impact .grain {
+  .experience.is-impact .grain,
+  .experience.is-pow .grain {
     opacity: var(--grain-opacity);
-  }
-
-  .impact-slash {
-    display: none;
   }
 }
 
